@@ -2,6 +2,8 @@
 
 Setup I run on a new Linux laptop (Ubuntu / GNOME).
 
+> **Public repo.** Never commit secrets or sensitive configuration: no tokens, API keys, passwords, SSH/GPG keys, Wi-Fi or VPN configs, work-specific settings, or internal hostnames.
+
 ```bash
 ./bootstrap.sh
 ```
