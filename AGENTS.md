@@ -1,4 +1,4 @@
-# linux-bootstrap
+# linux-bootstrap (agent notes)
 
 This is a **public** repo. Never add secrets or sensitive configuration: tokens, API keys, passwords, SSH/GPG keys, Wi-Fi/VPN configs, work-specific settings, internal hostnames. If a step needs one, have the script read it at runtime (env var or prompt) instead of storing it here.
 

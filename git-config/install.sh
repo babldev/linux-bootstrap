@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Global git identity. Keeps values that are already set, so a work machine's identity isn't overwritten.
+# Global git identity and aliases. Identity keeps values that are already set, so a work machine's identity isn't overwritten.
 # Override the defaults: GIT_NAME="..." GIT_EMAIL="..." ./git-config/install.sh
 set -euo pipefail
 
@@ -19,3 +19,12 @@ set_if_unset() {
 
 set_if_unset user.name "$GIT_NAME"
 set_if_unset user.email "$GIT_EMAIL"
+
+# Shortcuts. Note: "am" can't be an alias (git's built-in `git am` always wins), so amend is "amend".
+git config --global alias.st status
+git config --global alias.cm commit
+git config --global alias.amend 'commit --amend'
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.pu push
+echo "git aliases: st cm amend co br pu"
