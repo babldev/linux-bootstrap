@@ -16,6 +16,7 @@ STEPS=(
   fish
   vscode
   chrome
+  1password
   claude
   slack
   mac-like-linux-keyboard
