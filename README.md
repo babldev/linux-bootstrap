@@ -33,11 +33,7 @@ Pass step names to run only those, or `--skip` to leave some out (names from the
 
 The same arguments work on the wget one-liner, e.g. `... && ~/linux-bootstrap-main/bootstrap.sh --skip chrome`.
 
-To edit the repo on that machine, clone it separately (`git` is installed by the bootstrap):
-
-```bash
-git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
-```
+The bootstrap also clones this repo to `~/code/linux-bootstrap` (the `clone-repo` step) so you can edit it there. Later runs can use that copy: `cd ~/code/linux-bootstrap && git pull && ./bootstrap.sh`.
 
 ## Steps
 
@@ -48,6 +44,8 @@ git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
 | [packages](packages/) | apt: neovim, cmake, build-essential, python3-venv, curl, tio, git, wl-clipboard; adds you to `dialout` for serial ports |
 | [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`); aliases `st` `cm` `amend` `co` `br` `pu`; `push.autoSetupRemote`; editor `vim`; default branch `main` |
 | [ssh-key](ssh-key/) | Ed25519 SSH key with a passphrase if `~/.ssh/id_ed25519` doesn't exist; prints the public key to add on GitHub (GNOME already runs ssh-agent) |
+| [gh](gh/) | GitHub CLI from GitHub's official apt repo (key fingerprints checked; Ubuntu's own `gh` is unofficial and outdated). Then run `gh auth login` |
+| [clone-repo](clone-repo/) | Clones this repo to `~/code/linux-bootstrap` (fetch over HTTPS, push over SSH, personal git identity) |
 | [fish](fish/) | fish shell from Ubuntu's repo, set as your login shell, `EDITOR`/`VISUAL` = vim; `FISH_PPA=1` uses the fish maintainers' PPA for the latest 4.x |
 | [vscode](vscode/) | VS Code from Microsoft's apt repo (auto-updates via apt); official Microsoft Python and C/C++ extensions; AI features off (`chat.disableAIFeatures`) |
 | [chrome](chrome/) | Google Chrome from Google's .deb (adds Google's apt repo for updates) |

@@ -13,6 +13,8 @@ STEPS=(
   packages
   git-config
   ssh-key
+  gh
+  clone-repo
   fish
   vscode
   chrome
