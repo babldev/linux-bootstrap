@@ -24,8 +24,12 @@ gsettings set $DOCK dock-position 'RIGHT'
 gsettings set $DOCK dock-fixed false
 gsettings set $DOCK autohide true
 
-# Enhanced Tiling off (Settings > Ubuntu Desktop); GNOME's basic edge tiling stays on
+# Enhanced Tiling off (Settings > Ubuntu Desktop)
 gnome-extensions disable tiling-assistant@ubuntu.com
+
+# No snapping when dragging windows to screen edges; keyboard tiling still works
+# (Super+Left/Right = half screen, Super+Up/Down = maximize/restore)
+gsettings set org.gnome.mutter edge-tiling false
 
 # Pinned dock apps. Replaces Ubuntu's defaults (Firefox, Thunderbird, LibreOffice, ...).
 # Runs after the app steps, so these launchers exist on a fresh machine.
