@@ -13,5 +13,6 @@ Runs every step below. Safe to re-run; each folder's `install.sh` also works on 
 | [packages](packages/) | apt: neovim, cmake, curl, minicom, git, wl-clipboard |
 | [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`) |
 | [vscode](vscode/) | VS Code from Microsoft's apt repo (auto-updates via apt) |
+| [chrome](chrome/) | Google Chrome from Google's .deb (adds Google's apt repo for updates) |
 | [mac-like-linux-keyboard](mac-like-linux-keyboard/) | Ctrl beside the space bar, Ctrl+Tab app switching |
 | [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts |

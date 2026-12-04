@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 ./packages/install.sh
 ./git-config/install.sh
 ./vscode/install.sh
+./chrome/install.sh
 ./mac-like-linux-keyboard/install.sh
 ./gnome-settings/install.sh
 
