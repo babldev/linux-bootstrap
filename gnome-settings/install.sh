@@ -35,7 +35,8 @@ gsettings set org.gnome.shell favorite-apps "[
   'google-chrome.desktop',
   'com.microsoft.VSCode.desktop',
   'com.anthropic.Claude.desktop',
-  'slack_slack.desktop'
+  'slack_slack.desktop',
+  'org.gnome.Ptyxis.desktop'
 ]"
 
 echo "GNOME settings applied."
