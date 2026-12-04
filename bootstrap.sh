@@ -12,6 +12,7 @@ cd "$(dirname "$0")"
 STEPS=(
   packages
   git-config
+  fish
   vscode
   chrome
   mac-like-linux-keyboard
