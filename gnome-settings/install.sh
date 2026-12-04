@@ -31,6 +31,9 @@ gnome-extensions disable tiling-assistant@ubuntu.com
 # (Super+Left/Right = half screen, Super+Up/Down = maximize/restore)
 gsettings set org.gnome.mutter edge-tiling false
 
+# Files (Nautilus): list view instead of the icon grid
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
+
 # Pinned dock apps. Replaces Ubuntu's defaults (Firefox, Thunderbird, LibreOffice, ...).
 # Runs after the app steps, so these launchers exist on a fresh machine.
 gsettings set org.gnome.shell favorite-apps "[
