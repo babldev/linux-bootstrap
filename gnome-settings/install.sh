@@ -21,6 +21,9 @@ gsettings set $DOCK dock-position 'RIGHT'
 gsettings set $DOCK dock-fixed false
 gsettings set $DOCK autohide true
 
+# Enhanced Tiling off (Settings > Ubuntu Desktop); GNOME's basic edge tiling stays on
+gnome-extensions disable tiling-assistant@ubuntu.com
+
 # Pinned dock apps. Replaces Ubuntu's defaults (Firefox, Thunderbird, LibreOffice, ...).
 # Runs after the app steps, so these launchers exist on a fresh machine.
 gsettings set org.gnome.shell favorite-apps "[
