@@ -15,6 +15,9 @@ gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans 11'
 gsettings set org.gnome.desktop.interface monospace-font-name 'Noto Sans Mono 11'
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Noto Sans Bold 11'
 
+# Battery percentage in the top bar
+gsettings set org.gnome.desktop.interface show-battery-percentage true
+
 # Ubuntu Dock: on the right, auto-hides (same as Settings > Ubuntu Desktop > Dock)
 DOCK=org.gnome.shell.extensions.dash-to-dock
 gsettings set $DOCK dock-position 'RIGHT'
