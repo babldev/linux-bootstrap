@@ -21,4 +21,14 @@ gsettings set $DOCK dock-position 'RIGHT'
 gsettings set $DOCK dock-fixed false
 gsettings set $DOCK autohide true
 
+# Pinned dock apps. Replaces Ubuntu's defaults (Firefox, Thunderbird, LibreOffice, ...).
+# Runs after the app steps, so these launchers exist on a fresh machine.
+gsettings set org.gnome.shell favorite-apps "[
+  'org.gnome.Nautilus.desktop',
+  'snap-store_snap-store.desktop',
+  'google-chrome.desktop',
+  'com.microsoft.VSCode.desktop',
+  'com.anthropic.Claude.desktop'
+]"
+
 echo "GNOME settings applied."

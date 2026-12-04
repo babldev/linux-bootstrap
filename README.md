@@ -48,4 +48,4 @@ git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
 | [chrome](chrome/) | Google Chrome from Google's .deb (adds Google's apt repo for updates) |
 | [claude](claude/) | Claude Desktop from Anthropic's apt repo (key fingerprint checked) and the Claude Code CLI (`claude`) via the native installer (auto-updates) |
 | [mac-like-linux-keyboard](mac-like-linux-keyboard/) | Ctrl beside the space bar, Ctrl+Tab app switching |
-| [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts; dock on the right, auto-hide |
+| [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts; dock on the right, auto-hide; pinned apps: Files, App Center, Chrome, VS Code, Claude |
