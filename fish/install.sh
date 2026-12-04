@@ -29,3 +29,6 @@ else
   sudo chsh -s "$FISH" "$USER"
   echo "Login shell set to $FISH. Log out and back in to use it."
 fi
+
+# Default editor for git, sudoedit, crontab, etc. (universal vars persist across shells)
+fish -c 'set -Ux EDITOR vim; set -Ux VISUAL vim'

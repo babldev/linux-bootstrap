@@ -41,10 +41,10 @@ git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
 
 | Folder | What it does |
 |---|---|
-| [packages](packages/) | apt: neovim, cmake, curl, tio, git, wl-clipboard; adds you to `dialout` for serial ports |
-| [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`); aliases `st` `cm` `amend` `co` `br` `pu`; `push.autoSetupRemote` |
+| [packages](packages/) | apt: neovim, cmake, build-essential, python3-venv, curl, tio, git, wl-clipboard; adds you to `dialout` for serial ports |
+| [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`); aliases `st` `cm` `amend` `co` `br` `pu`; `push.autoSetupRemote`; editor `vim`; default branch `main` |
 | [ssh-key](ssh-key/) | Ed25519 SSH key with a passphrase if `~/.ssh/id_ed25519` doesn't exist; prints the public key to add on GitHub (GNOME already runs ssh-agent) |
-| [fish](fish/) | fish shell from Ubuntu's repo, set as your login shell; `FISH_PPA=1` uses the fish maintainers' PPA for the latest 4.x |
+| [fish](fish/) | fish shell from Ubuntu's repo, set as your login shell, `EDITOR`/`VISUAL` = vim; `FISH_PPA=1` uses the fish maintainers' PPA for the latest 4.x |
 | [vscode](vscode/) | VS Code from Microsoft's apt repo (auto-updates via apt); official Microsoft Python and C/C++ extensions; AI features off (`chat.disableAIFeatures`) |
 | [chrome](chrome/) | Google Chrome from Google's .deb (adds Google's apt repo for updates) |
 | [claude](claude/) | Claude Desktop from Anthropic's apt repo (key fingerprint checked) and the Claude Code CLI (`claude`) via the native installer (auto-updates) |

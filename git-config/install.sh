@@ -31,3 +31,7 @@ echo "git aliases: st cm amend co br pu"
 
 # First `git push` on a new branch sets its upstream automatically (no `-u origin <branch>` needed)
 git config --global push.autoSetupRemote true
+
+# Editor for commit messages (vim runs Neovim when it's installed); new repos start on main
+git config --global core.editor vim
+git config --global init.defaultBranch main

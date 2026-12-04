@@ -5,6 +5,8 @@ set -euo pipefail
 PACKAGES=(
   neovim
   cmake
+  build-essential   # gcc, g++, make for cmake builds
+  python3-venv      # python3 -m venv (Ubuntu leaves it out)
   curl
   tio
   git
