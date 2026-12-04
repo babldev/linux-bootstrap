@@ -6,4 +6,12 @@ set -euo pipefail
 gsettings set org.gnome.Ptyxis audible-bell false
 gsettings set org.gnome.Ptyxis visual-bell false
 
+# Fonts (same as GNOME Tweaks > Fonts): Noto Sans for interface/documents, Noto Sans Mono for monospace
+if ! dpkg -s fonts-noto-core fonts-noto-mono >/dev/null 2>&1; then
+  sudo apt-get install -y fonts-noto-core fonts-noto-mono
+fi
+gsettings set org.gnome.desktop.interface font-name 'Noto Sans 11'
+gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans 11'
+gsettings set org.gnome.desktop.interface monospace-font-name 'Noto Sans Mono 11'
+
 echo "GNOME settings applied."
