@@ -6,7 +6,7 @@ PACKAGES=(
   neovim
   cmake
   curl
-  minicom
+  tio
   git
   wl-clipboard
 )
@@ -21,4 +21,12 @@ if ((${#missing[@]})); then
   sudo apt-get install -y "${missing[@]}"
 else
   echo "All packages already installed."
+fi
+
+# Serial ports (/dev/ttyUSB*, /dev/ttyACM*) belong to the dialout group; join it so tio works without sudo.
+if id -nG "$USER" | tr ' ' '\n' | grep -qx dialout; then
+  echo "$USER already in dialout."
+else
+  sudo usermod -aG dialout "$USER"
+  echo "Added $USER to dialout. Log out and back in for serial access."
 fi
