@@ -28,3 +28,6 @@ git config --global alias.co checkout
 git config --global alias.br branch
 git config --global alias.pu push
 echo "git aliases: st cm amend co br pu"
+
+# First `git push` on a new branch sets its upstream automatically (no `-u origin <branch>` needed)
+git config --global push.autoSetupRemote true

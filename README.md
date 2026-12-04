@@ -42,8 +42,8 @@ git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
 | Folder | What it does |
 |---|---|
 | [packages](packages/) | apt: neovim, cmake, curl, minicom, git, wl-clipboard |
-| [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`); aliases `st` `cm` `amend` `co` `br` `pu` |
+| [git-config](git-config/) | Global git name/email (default Brady Law / bradyl16@gmail.com; existing values kept; override with `GIT_NAME` / `GIT_EMAIL`); aliases `st` `cm` `amend` `co` `br` `pu`; `push.autoSetupRemote` |
 | [vscode](vscode/) | VS Code from Microsoft's apt repo (auto-updates via apt) |
 | [chrome](chrome/) | Google Chrome from Google's .deb (adds Google's apt repo for updates) |
 | [mac-like-linux-keyboard](mac-like-linux-keyboard/) | Ctrl beside the space bar, Ctrl+Tab app switching |
-| [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts |
+| [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts; dock on the right, auto-hide |
