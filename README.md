@@ -9,14 +9,10 @@ Setup I run on a new Linux laptop (Ubuntu / GNOME).
 Open a terminal and run (asks for your sudo password):
 
 ```bash
-curl -fsSL https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C /tmp && /tmp/linux-bootstrap-main/bootstrap.sh
-```
-
-No curl yet? Use wget, which Ubuntu ships with:
-
-```bash
 wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C /tmp && /tmp/linux-bootstrap-main/bootstrap.sh
 ```
+
+Uses wget because Ubuntu ships it by default (curl isn't always installed; the bootstrap installs it).
 
 This downloads the latest `main` into `/tmp/linux-bootstrap-main` and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
 
@@ -31,7 +27,7 @@ Pass step names to run only those, or `--skip` to leave some out (names from the
 ./bootstrap.sh --list                # list steps
 ```
 
-The same arguments work on the curl one-liner, e.g. `... && /tmp/linux-bootstrap-main/bootstrap.sh --skip chrome`.
+The same arguments work on the wget one-liner, e.g. `... && /tmp/linux-bootstrap-main/bootstrap.sh --skip chrome`.
 
 To edit the repo on that machine, clone it separately (`git` is installed by the bootstrap):
 
