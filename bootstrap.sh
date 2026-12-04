@@ -17,6 +17,7 @@ STEPS=(
   vscode
   chrome
   claude
+  slack
   mac-like-linux-keyboard
   gnome-settings
 )
