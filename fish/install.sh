@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fish shell. Safe to re-run.
+# fish shell, set as your login shell. Safe to re-run.
 #
 # Default: Ubuntu's own package (universe), no extra repo needed.
 # FISH_PPA=1: use the fish maintainers' PPA for the latest 4.x, as linked from
@@ -19,3 +19,13 @@ else
 fi
 
 fish --version
+
+# Make fish the login shell (takes effect at next login / new terminal session)
+FISH=$(command -v fish)
+if [[ "$(getent passwd "$USER" | cut -d: -f7)" == "$FISH" ]]; then
+  echo "fish is already your login shell."
+else
+  grep -qx "$FISH" /etc/shells || echo "$FISH" | sudo tee -a /etc/shells >/dev/null
+  sudo chsh -s "$FISH" "$USER"
+  echo "Login shell set to $FISH. Log out and back in to use it."
+fi
