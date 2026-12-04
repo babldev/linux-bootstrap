@@ -15,6 +15,7 @@ STEPS=(
   fish
   vscode
   chrome
+  claude
   mac-like-linux-keyboard
   gnome-settings
 )
