@@ -2,9 +2,14 @@
 
 Setup I run on a new Linux laptop (Ubuntu / GNOME).
 
+```bash
+./bootstrap.sh
+```
+
+Runs every step below. Safe to re-run; each folder's `install.sh` also works on its own.
+
 | Folder | What it does |
 |---|---|
+| [packages](packages/) | apt: neovim, cmake, curl, minicom, git, wl-clipboard |
 | [mac-like-linux-keyboard](mac-like-linux-keyboard/) | Ctrl beside the space bar, Ctrl+Tab app switching |
 | [gnome-settings](gnome-settings/) | Ptyxis terminal bell off; Noto Sans / Noto Sans Mono fonts |
-
-Run each folder's `install.sh`.
