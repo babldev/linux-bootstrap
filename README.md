@@ -9,15 +9,21 @@ Setup I run on a new Linux laptop (Ubuntu / GNOME).
 Open a terminal and run (asks for your sudo password):
 
 ```bash
-sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/babldev/linux-bootstrap.git ~/code/linux-bootstrap && ~/code/linux-bootstrap/bootstrap.sh
+curl -fsSL https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C /tmp && /tmp/linux-bootstrap-main/bootstrap.sh
 ```
 
-This installs git, clones the repo to `~/code/linux-bootstrap`, and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
-
-Already cloned? Pull and re-run:
+No curl yet? Use wget, which Ubuntu ships with:
 
 ```bash
-cd ~/code/linux-bootstrap && git pull && ./bootstrap.sh
+wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C /tmp && /tmp/linux-bootstrap-main/bootstrap.sh
+```
+
+This downloads the latest `main` into `/tmp/linux-bootstrap-main` and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
+
+To edit the repo on that machine, clone it separately (`git` is installed by the bootstrap):
+
+```bash
+git clone git@github.com:babldev/linux-bootstrap.git ~/code/linux-bootstrap
 ```
 
 ## Steps
