@@ -15,6 +15,11 @@ gsettings set org.gnome.desktop.interface document-font-name 'Noto Sans 11'
 gsettings set org.gnome.desktop.interface monospace-font-name 'Noto Sans Mono 11'
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Noto Sans Bold 11'
 
+# 12-hour clock (top bar, plus GTK file pickers)
+gsettings set org.gnome.desktop.interface clock-format '12h'
+gsettings set org.gtk.Settings.FileChooser clock-format '12h'
+gsettings set org.gtk.gtk4.Settings.FileChooser clock-format '12h'
+
 # Battery percentage in the top bar
 gsettings set org.gnome.desktop.interface show-battery-percentage true
 
