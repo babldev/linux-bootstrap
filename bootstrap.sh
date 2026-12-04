@@ -20,6 +20,7 @@ STEPS=(
   chrome
   1password
   claude
+  claude-settings
   slack
   mac-like-linux-keyboard
   gnome-settings
