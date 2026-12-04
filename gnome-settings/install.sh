@@ -34,7 +34,8 @@ gsettings set org.gnome.shell favorite-apps "[
   'snap-store_snap-store.desktop',
   'google-chrome.desktop',
   'com.microsoft.VSCode.desktop',
-  'com.anthropic.Claude.desktop'
+  'com.anthropic.Claude.desktop',
+  'slack_slack.desktop'
 ]"
 
 echo "GNOME settings applied."
