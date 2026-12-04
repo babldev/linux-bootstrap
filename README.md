@@ -20,6 +20,19 @@ wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar
 
 This downloads the latest `main` into `/tmp/linux-bootstrap-main` and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
 
+### Choosing steps
+
+Pass step names to run only those, or `--skip` to leave some out (names from the table below; comma or space separated):
+
+```bash
+./bootstrap.sh                       # every step
+./bootstrap.sh vscode chrome         # only these
+./bootstrap.sh --skip chrome,vscode  # everything except these
+./bootstrap.sh --list                # list steps
+```
+
+The same arguments work on the curl one-liner, e.g. `... && /tmp/linux-bootstrap-main/bootstrap.sh --skip chrome`.
+
 To edit the repo on that machine, clone it separately (`git` is installed by the bootstrap):
 
 ```bash
