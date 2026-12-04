@@ -4,11 +4,25 @@ Setup I run on a new Linux laptop (Ubuntu / GNOME).
 
 > **Public repo.** Never commit secrets or sensitive configuration: no tokens, API keys, passwords, SSH/GPG keys, Wi-Fi or VPN configs, work-specific settings, or internal hostnames.
 
+## Bootstrap a fresh Ubuntu machine
+
+Open a terminal and run (asks for your sudo password):
+
 ```bash
-./bootstrap.sh
+sudo apt-get update && sudo apt-get install -y git && git clone https://github.com/babldev/linux-bootstrap.git ~/code/linux-bootstrap && ~/code/linux-bootstrap/bootstrap.sh
 ```
 
-Runs every step below. Safe to re-run; each folder's `install.sh` also works on its own.
+This installs git, clones the repo to `~/code/linux-bootstrap`, and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
+
+Already cloned? Pull and re-run:
+
+```bash
+cd ~/code/linux-bootstrap && git pull && ./bootstrap.sh
+```
+
+## Steps
+
+`bootstrap.sh` runs every step below. Safe to re-run; each folder's `install.sh` also works on its own.
 
 | Folder | What it does |
 |---|---|
