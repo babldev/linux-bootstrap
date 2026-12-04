@@ -17,15 +17,21 @@ if dpkg -s claude-desktop >/dev/null 2>&1; then
   echo "Claude Desktop already installed (updates via apt upgrade)."
 else
   sudo apt-get install -y curl gnupg
+  # Check the key in a temp dir before it goes anywhere apt trusts
+  KEYFILE=$KEYRING
   if [[ ! -f "$KEYRING" ]]; then
-    sudo curl -fsSLo "$KEYRING" https://downloads.claude.ai/claude-desktop/key.asc
+    TMP=$(mktemp -d)
+    trap 'rm -rf "$TMP"' EXIT
+    curl -fsSL --proto '=https' -o "$TMP/key.asc" https://downloads.claude.ai/claude-desktop/key.asc
+    KEYFILE=$TMP/key.asc
   fi
-  fprs=$(gpg --show-keys --with-colons "$KEYRING" | awk -F: '$1=="fpr"{print $10}')
+  fprs=$(gpg --show-keys --with-colons "$KEYFILE" | awk -F: '$1=="fpr"{print $10}')
   if [[ "$fprs" != "$FINGERPRINT" ]]; then
     echo "Unexpected Claude Desktop signing key fingerprint(s): $fprs" >&2
     echo "Expected only $FINGERPRINT. Not installing." >&2
     exit 1
   fi
+  [[ -f "$KEYRING" ]] || sudo install -m 644 "$KEYFILE" "$KEYRING"
   if [[ ! -f "$SOURCES" ]]; then
     echo "deb [arch=amd64,arm64 signed-by=$KEYRING] https://downloads.claude.ai/claude-desktop/apt/stable stable main" \
       | sudo tee "$SOURCES" >/dev/null

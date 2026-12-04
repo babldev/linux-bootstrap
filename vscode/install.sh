@@ -17,7 +17,17 @@ else
   sudo apt-get install -y wget gpg
 
   if [[ ! -f "$KEYRING" ]]; then
-    wget -qO- https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o "$KEYRING"
+    # Microsoft (Release signing) key; check its fingerprint before trusting it
+    FINGERPRINT=BC528686B50D79E339D3721CEB3E94ADBE1229CF
+    TMP=$(mktemp -d)
+    trap 'rm -rf "$TMP"' EXIT
+    wget -qO "$TMP/microsoft.asc" https://packages.microsoft.com/keys/microsoft.asc
+    fpr=$(gpg --show-keys --with-colons "$TMP/microsoft.asc" | awk -F: '$1=="fpr"{print $10}' | head -1)
+    if [[ "$fpr" != "$FINGERPRINT" ]]; then
+      echo "Unexpected Microsoft signing key fingerprint: $fpr (expected $FINGERPRINT). Not installing." >&2
+      exit 1
+    fi
+    sudo gpg --dearmor -o "$KEYRING" "$TMP/microsoft.asc"
   fi
 
   if [[ ! -f "$SOURCES" ]]; then

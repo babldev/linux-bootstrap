@@ -9,12 +9,16 @@ Setup I run on a new Linux laptop (Ubuntu / GNOME).
 Open a terminal and run (asks for your sudo password):
 
 ```bash
-wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C /tmp && /tmp/linux-bootstrap-main/bootstrap.sh
+wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar.gz | tar xz -C ~ && ~/linux-bootstrap-main/bootstrap.sh
 ```
 
 Uses wget because Ubuntu ships it by default (curl isn't always installed; the bootstrap installs it).
 
-This downloads the latest `main` into `/tmp/linux-bootstrap-main` and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
+This downloads the latest `main` into `~/linux-bootstrap-main` (your home folder, not the shared `/tmp`) and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
+
+### What it trusts
+
+Everything is downloaded over HTTPS from the vendor's own servers, per their docs. Third-party apt repos are added only after their signing key's fingerprint matches the one the vendor publishes (Microsoft, 1Password, Anthropic). Two installs rely on HTTPS alone, as their vendors document: Google Chrome's `.deb` (which then adds Google's signed apt repo) and the Claude Code CLI installer (`curl … | bash`, runs as you, not root). Nothing secret is stored in this repo.
 
 ### Choosing steps
 
@@ -27,7 +31,7 @@ Pass step names to run only those, or `--skip` to leave some out (names from the
 ./bootstrap.sh --list                # list steps
 ```
 
-The same arguments work on the wget one-liner, e.g. `... && /tmp/linux-bootstrap-main/bootstrap.sh --skip chrome`.
+The same arguments work on the wget one-liner, e.g. `... && ~/linux-bootstrap-main/bootstrap.sh --skip chrome`.
 
 To edit the repo on that machine, clone it separately (`git` is installed by the bootstrap):
 
