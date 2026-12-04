@@ -48,6 +48,10 @@ gnome-extensions disable tiling-assistant@ubuntu.com
 # (Super+Left/Right = half screen, Super+Up/Down = maximize/restore)
 gsettings set org.gnome.mutter edge-tiling false
 
+# One desktop, no extra workspaces (Settings > Multitasking > Fixed number of workspaces: 1)
+gsettings set org.gnome.mutter dynamic-workspaces false
+gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
+
 # Files (Nautilus): list view instead of the icon grid
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 
