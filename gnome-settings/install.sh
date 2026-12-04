@@ -23,6 +23,18 @@ DOCK=org.gnome.shell.extensions.dash-to-dock
 gsettings set $DOCK dock-position 'RIGHT'
 gsettings set $DOCK dock-fixed false
 gsettings set $DOCK autohide true
+gsettings set $DOCK dash-max-icon-size 38  # smaller icons (default 48)
+
+# Desktop icons (Ubuntu's Desktop Icons NG): kept arranged from the top-right corner,
+# like a Mac. Drives and volumes shown, sorted first so they sit at the top.
+DING=org.gnome.shell.extensions.ding
+gsettings set $DING start-corner 'top-right'
+gsettings set $DING keep-arranged true
+gsettings set $DING arrangeorder 'MODIFIEDTIME'
+gsettings set $DING keep-stacked true
+gsettings set $DING sort-special-folders true
+gsettings set $DING show-volumes true
+gsettings set $DING add-volumes-opposite false
 
 # Enhanced Tiling off (Settings > Ubuntu Desktop)
 gnome-extensions disable tiling-assistant@ubuntu.com
