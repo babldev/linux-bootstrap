@@ -41,7 +41,6 @@ DING=org.gnome.shell.extensions.ding
 gsettings set $DING start-corner 'top-right'
 gsettings set $DING keep-arranged true
 gsettings set $DING arrangeorder 'MODIFIEDTIME'
-gsettings set $DING keep-stacked true
 gsettings set $DING sort-special-folders true
 gsettings set $DING show-volumes true
 gsettings set $DING add-volumes-opposite false
