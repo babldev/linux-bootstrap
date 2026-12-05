@@ -20,6 +20,11 @@ gsettings set org.gnome.desktop.interface clock-format '12h'
 gsettings set org.gtk.Settings.FileChooser clock-format '12h'
 gsettings set org.gtk.gtk4.Settings.FileChooser clock-format '12h'
 
+# Touchpad (Settings > Mouse & Touchpad): two-finger click for right click rather than
+# the bottom-right corner, and press to click (tap to click off)
+gsettings set org.gnome.desktop.peripherals.touchpad click-method 'fingers'
+gsettings set org.gnome.desktop.peripherals.touchpad tap-to-click false
+
 # Battery percentage in the top bar
 gsettings set org.gnome.desktop.interface show-battery-percentage true
 
