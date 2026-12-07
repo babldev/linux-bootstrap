@@ -10,7 +10,15 @@ FINGERPRINT=3FEF9748469ADBE15DA7CA80AC2D62742012EA22
 KEY_ID=AC2D62742012EA22
 KEY_URL=https://downloads.1password.com/linux/keys/1password.asc
 KEYRING=/usr/share/keyrings/1password-archive-keyring.gpg
-SOURCES=/etc/apt/sources.list.d/1password.list
+# The 1password package writes and manages this deb822 file itself, so use the same
+# name: a 1password.list (what the install page and the CLI docs write) duplicates it.
+SOURCES=/etc/apt/sources.list.d/1password.sources
+LEGACY_LIST=/etc/apt/sources.list.d/1password.list
+
+if [[ -f "$SOURCES" && -f "$LEGACY_LIST" ]]; then
+  echo "Removing duplicate $LEGACY_LIST ($SOURCES covers the same repo)."
+  sudo rm -f "$LEGACY_LIST"
+fi
 
 if dpkg -s 1password >/dev/null 2>&1; then
   echo "1Password already installed (updates via apt upgrade)."
@@ -38,8 +46,17 @@ fi
 [[ -f "$KEYRING" ]] || sudo gpg --dearmor -o "$KEYRING" "$TMP/1password.asc"
 
 # 2. apt source
-[[ -f "$SOURCES" ]] || echo "deb [arch=amd64 signed-by=$KEYRING] https://downloads.1password.com/linux/debian/amd64 stable main" \
-  | sudo tee "$SOURCES" >/dev/null
+sudo rm -f "$LEGACY_LIST"
+if [[ ! -f "$SOURCES" ]]; then
+  sudo tee "$SOURCES" >/dev/null <<EOF
+Types: deb
+URIs: https://downloads.1password.com/linux/debian/amd64
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: $KEYRING
+EOF
+fi
 
 # 3. debsig-verify policy and keyring
 sudo mkdir -p "/etc/debsig/policies/$KEY_ID" "/usr/share/debsig/keyrings/$KEY_ID"
