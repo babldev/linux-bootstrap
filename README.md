@@ -14,7 +14,7 @@ wget -qO- https://github.com/babldev/linux-bootstrap/archive/refs/heads/main.tar
 
 Uses wget because Ubuntu ships it by default (curl isn't always installed; the bootstrap installs it).
 
-This downloads the latest `main` into `~/linux-bootstrap-main` (your home folder, not the shared `/tmp`) and runs every step below. Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
+This downloads the latest `main` into `~/linux-bootstrap-main` (your home folder, not the shared `/tmp`) and shows a checklist of the steps below (all checked; press Enter to run them all). Afterwards, check the keyboard remap (thumb+C/V copy and paste) and reconnect any Bluetooth keyboard if it doesn't pick it up.
 
 ### What it trusts
 
@@ -22,14 +22,18 @@ Everything is downloaded over HTTPS from the vendor's own servers, per their doc
 
 ### Choosing steps
 
-Pass step names to run only those, or `--skip` to leave some out (names from the table below; comma or space separated):
+Run with no arguments and it shows a checklist of the steps, all checked: Space toggles one, Enter runs the checked ones (uses `whiptail`, which Ubuntu ships; falls back to a plain prompt). Or choose on the command line and skip the questions (names from the table below):
 
 ```bash
-./bootstrap.sh                       # every step
+./bootstrap.sh                       # checklist (the default)
+./bootstrap.sh --all                 # every step, no questions
 ./bootstrap.sh vscode chrome         # only these
 ./bootstrap.sh --skip chrome,vscode  # everything except these
+./bootstrap.sh -i --skip chrome      # checklist, starting from that selection
 ./bootstrap.sh --list                # list steps
 ```
+
+Without a terminal to ask on (output piped, CI), no arguments runs every step.
 
 The same arguments work on the wget one-liner, e.g. `... && ~/linux-bootstrap-main/bootstrap.sh --skip chrome`.
 
@@ -37,7 +41,7 @@ The bootstrap also clones this repo to `~/code/linux-bootstrap` (the `clone-repo
 
 ## Steps
 
-`bootstrap.sh` runs every step below. Safe to re-run; each folder's `install.sh` also works on its own.
+`bootstrap.sh` runs the steps below in this order. Safe to re-run; each folder's `install.sh` also works on its own.
 
 | Folder | What it does |
 |---|---|
