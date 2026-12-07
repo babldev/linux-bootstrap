@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
 # Set up a new machine by running the steps in this repo. Safe to re-run.
 #
-#   ./bootstrap.sh                       pick steps from a checklist (all checked)
-#   ./bootstrap.sh --all                 run every step, no questions
+#   ./bootstrap.sh                       pick steps from a checklist (default steps checked)
+#   ./bootstrap.sh --all                 run every step, off-by-default ones too, no questions
 #   ./bootstrap.sh vscode chrome         run only these steps
 #   ./bootstrap.sh --skip chrome,vscode  run every step except these
 #   ./bootstrap.sh -i --skip chrome      checklist, starting from that selection
 #   ./bootstrap.sh --list                list steps
-# With no terminal to ask on (piped, CI), no arguments means every step.
+# With no terminal to ask on (piped, CI), no arguments means the default steps.
+# Steps marked "off" below run only when named, checked, or with --all.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# Run order, with a short description for the checklist
-STEPS=() DESCS=()
-while IFS='|' read -r name desc; do STEPS+=("$name") DESCS+=("$desc"); done <<'EOF'
+# Run order, with a short description for the checklist, and "off" for steps not selected by default
+STEPS=() DESCS=() OFF=()
+while IFS='|' read -r name desc default; do
+  STEPS+=("$name") DESCS+=("$desc")
+  [[ ${default-} == off ]] && OFF+=("$name")
+done <<'EOF'
 packages|Base apt packages, dialout group
 git-config|Global git identity and aliases
 ssh-key|Ed25519 SSH key
@@ -26,6 +30,7 @@ chrome|Google Chrome
 claude|Claude Desktop and Claude Code
 claude-settings|Claude Code user settings
 slack|Slack (snap)
+docker|Docker Engine, docker group (no sudo)|off
 mac-like-linux-keyboard|Mac-like keyboard remap
 mouse-side-buttons|Turn off mouse back/forward buttons
 gnome-settings|GNOME dock, fonts, touchpad, etc.
@@ -69,10 +74,11 @@ in_list() {
   return 1
 }
 
-# Steps selected by the arguments (all of them if none were named)
+# Steps selected by the arguments (the default ones if none were named)
 selected=()
 for s in "${STEPS[@]}"; do
   if [[ $mode != all ]] && ((${#only[@]})) && ! in_list "$s" "${only[@]}"; then continue; fi
+  if [[ $mode != all ]] && ! ((${#only[@]})) && in_list "$s" ${OFF[@]+"${OFF[@]}"}; then continue; fi
   if ((${#skip[@]})) && in_list "$s" "${skip[@]}"; then continue; fi
   selected+=("$s")
 done
