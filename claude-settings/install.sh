@@ -2,7 +2,8 @@
 # Claude Code user settings (~/.claude/settings.json), merged from settings.json here:
 #  - auto memory off
 #  - "ask" rules: always prompt (even in auto mode) before sudo, package installs, npx-style
-#    runners, piping into a shell, GitHub write commands via gh, and editing GitHub Actions workflows.
+#    runners, piping into a shell, GitHub write commands via gh, editing GitHub Actions workflows,
+#    dd, and docker run --privileged.
 # Rules match command text: a guardrail, not a sandbox. Existing settings and rules are kept.
 # Docs: https://code.claude.com/docs/en/permissions  Safe to re-run.
 set -euo pipefail

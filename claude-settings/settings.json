@@ -52,6 +52,9 @@
       "Bash(gh auth *)",
       "Bash(gh api *)",
 
+      "Bash(dd *)",
+      "Bash(docker run --privileged *)",
+
       "Edit(.github/workflows/**)",
       "Write(.github/workflows/**)"
     ]
