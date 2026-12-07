@@ -1,0 +1,7 @@
+# Turn off the back/forward side buttons (HID buttons 4 and 5) on mice where they're too easy to hit.
+# Apply: sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input --action=change
+
+# Logitech USB Laser Mouse (046d:c069)
+evdev:name:Logitech USB Laser Mouse:*
+ KEYBOARD_KEY_90004=reserved
+ KEYBOARD_KEY_90005=reserved

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Print scancode + keycode for key presses from the laptop and MX Keys keyboards.
+# Print scancode + keycode for key and button presses from every keyboard and mouse.
 import os, select, struct, re, sys
 
 FMT = "llHHi"
@@ -11,11 +11,13 @@ blocks = open("/proc/bus/input/devices").read().split("\n\n")
 for b in blocks:
     name = re.search(r'N: Name="(.*)"', b)
     ev = re.search(r"H: Handlers=.*\b(event\d+)", b)
-    if name and ev and ("AT Translated" in name.group(1) or "MX Keys" in name.group(1)):
+    handlers = re.search(r"H: Handlers=(.*)", b)
+    is_kbd_or_mouse = handlers and re.search(r"\b(kbd|mouse\d+)\b", handlers.group(1))
+    if name and ev and is_kbd_or_mouse:
         fd = os.open("/dev/input/" + ev.group(1), os.O_RDONLY)
         devs[fd] = name.group(1)
 print("Listening on:", ", ".join(devs.values()))
-print("Press each bottom-row key left->right on each keyboard. Ctrl+C to stop.\n")
+print("Press each bottom-row key left->right on each keyboard (or a mouse button). Ctrl+C to stop.\n")
 
 pending = {}
 try:
@@ -29,7 +31,7 @@ try:
                     pending[fd] = v
                 elif t == EV_KEY and v == 1:
                     sc = pending.pop(fd, None)
-                    print(f"{devs[fd]:28s} scancode={sc:x}  keycode={c}" if sc is not None
-                          else f"{devs[fd]:28s} scancode=?  keycode={c}", flush=True)
+                    print(f"{devs[fd]:40s} scancode={sc:x}  keycode={c}" if sc is not None
+                          else f"{devs[fd]:40s} scancode=?  keycode={c}", flush=True)
 except KeyboardInterrupt:
     pass

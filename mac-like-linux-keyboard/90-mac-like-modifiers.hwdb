@@ -11,6 +11,14 @@ evdev:name:Logitech MX Keys S:*
  KEYBOARD_KEY_700e6=rightctrl
  KEYBOARD_KEY_700e4=rightalt
 
+# Kinesis Freestyle Edge RGB (USB; same HID codes as the MX Keys, no right-hand Super key)
+evdev:name:Kinesis Freestyle Edge RGB Keyboard:*
+ KEYBOARD_KEY_700e0=leftmeta
+ KEYBOARD_KEY_700e3=leftalt
+ KEYBOARD_KEY_700e2=leftctrl
+ KEYBOARD_KEY_700e6=rightctrl
+ KEYBOARD_KEY_700e4=rightalt
+
 # Built-in laptop keyboard (standard AT set-2 scancodes; most non-Mac laptops)
 evdev:atkbd:dmi:*
  KEYBOARD_KEY_1d=leftmeta

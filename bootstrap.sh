@@ -27,6 +27,7 @@ claude|Claude Desktop and Claude Code
 claude-settings|Claude Code user settings
 slack|Slack (snap)
 mac-like-linux-keyboard|Mac-like keyboard remap
+mouse-side-buttons|Turn off mouse back/forward buttons
 gnome-settings|GNOME dock, fonts, touchpad, etc.
 EOF
 

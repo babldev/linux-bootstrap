@@ -27,6 +27,7 @@ Undo with `./install.sh --undo`.
 
 - Built-in laptop keyboards that use standard AT scancodes (most non-Mac laptops; tested on a System76 Darter Pro)
 - Logitech MX Keys S (Windows mode), over Bluetooth or a USB receiver
+- Kinesis Freestyle Edge RGB (USB)
 
 ## New laptop or keyboard?
 
@@ -36,4 +37,4 @@ Check what scancodes it sends first:
 sudo python3 -I keyscan.py
 ```
 
-Press the bottom-row keys left to right. If the codes differ from those in `90-mac-like-modifiers.hwdb`, add a block for that keyboard. Find the name with `grep Name /proc/bus/input/devices`.
+It listens on every keyboard and mouse. Press the bottom-row keys left to right. If the codes differ from those in `90-mac-like-modifiers.hwdb`, add a block for that keyboard. Find the name with `grep Name /proc/bus/input/devices`.
