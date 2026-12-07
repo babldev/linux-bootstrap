@@ -3,8 +3,10 @@
 # Physical bottom row after:  Super Alt    Ctrl [space]  Ctrl Alt
 # Apply: sudo systemd-hwdb update && sudo udevadm trigger --subsystem-match=input --action=change
 
-# Logitech MX Keys S (matched by name, so Bluetooth or Bolt receiver both work)
+# Logitech MX Keys S, matched by name: "Logitech MX Keys S" over the Bolt receiver,
+# "MX KEYS S" over Bluetooth
 evdev:name:Logitech MX Keys S:*
+evdev:name:MX KEYS S:*
  KEYBOARD_KEY_700e0=leftmeta
  KEYBOARD_KEY_700e3=leftalt
  KEYBOARD_KEY_700e2=leftctrl
