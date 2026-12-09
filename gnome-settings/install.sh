@@ -56,6 +56,10 @@ gsettings set org.gnome.mutter edge-tiling false
 gsettings set org.gnome.mutter dynamic-workspaces false
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 
+# Screenshot UI: Print, plus Alt+Shift+S. The MX Keys S screenshot key sends Win+Shift+S,
+# which the mac-like-linux-keyboard remap turns into Alt+Shift+S.
+gsettings set org.gnome.shell.keybindings show-screenshot-ui "['Print', '<Shift><Alt>s']"
+
 # Files (Nautilus): list view instead of the icon grid
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 
